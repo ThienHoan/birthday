@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday! 💕</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    
+    <!-- Sweet Alert 2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas for Particles -->
+    <div id="particles-js"></div>
+    
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h1 class="login-title">🎉 Chào mừng! 🎉</h1>
+            <p class="login-subtitle">Nhập mật khẩu để mở món quà đặc biệt</p>
+            <div class="password-container">
+                <input type="password" id="passwordInput" placeholder="Nhập mật khẩu..." maxlength="20">
+                <button id="loginBtn" class="login-btn">
+                    <i class="fas fa-unlock-alt"></i> Mở quà
+                </button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+            <div class="login-hint">
+                💡 Hint: Ngày đặc biệt của Nene (ddmmyyyy)
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content hidden">
+        <!-- Music Control -->
+        <button id="musicToggle" class="music-toggle">
+            <i class="fas fa-music"></i>
+        </button>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title" id="heroTitle"></h1>
+                <h2 class="hero-subtitle">🎂 Chúc mừng sinh nhật Nene nhóo! </h2>
+                <div class="hero-message">
+                    <p class="typed-text" id="typedText"></p>
+                </div>
+                <div class="scroll-indicator">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section class="gallery-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">
+                    <i class="fas fa-images"></i> Kỷ Niệm Của Chúng Ta
+                </h2>
+                <div class="swiper photoSwiper" data-aos="fade-up" data-aos-delay="200">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/289135a24e94c2ca9b8512.jpg" alt="Memory 1">
+                                <div class="photo-caption">Kỷ niệm đẹp đẽ 💕</div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/316f9fe0e6d66a8833c74.jpg" alt="Memory 2">
+                                <div class="photo-caption">Những khoảnh khắc ngọt ngào 🌸</div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/3c2de116a7202b7e72311.jpg" alt="Memory 3">
+                                <div class="photo-caption">Báo nhau mỗi ngày 🥰</div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/50473f514667ca3993765.jpg" alt="Memory 4">
+                                <div class="photo-caption">Hạnh phúc của báo đời 💖</div>
+                            </div>
+                        </div>
+                        <!-- Slide 5 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/76a53fdb46edcab393fc8.jpg" alt="Memory 5">
+                                <div class="photo-caption">Nụ cười tươi tắn 😊</div>
+                            </div>
+                        </div>
+                        <!-- Slide 6 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/851f67f81fce9390cadf10.jpg" alt="Memory 6">
+                                <div class="photo-caption">Chụp ảnh với idol 💝</div>
+                            </div>
+                        </div>
+                        <!-- Slide 7 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/8d80ea48907e1c20456f14.jpg" alt="Memory 7">
+                                <div class="photo-caption">Khoảnh khắc đáng nhớ 🎀</div>
+                            </div>
+                        </div>
+                        <!-- Slide 8 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/929d8eddc8eb44b51dfa2.jpg" alt="Memory 8">
+                                <div class="photo-caption">Thích ôm lắm à 💑</div>
+                            </div>
+                        </div>
+                        <!-- Slide 9 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/ade75bbd208bacd5f59a13.jpg" alt="Memory 9">
+                                <div class="photo-caption">Những ngày bên em ☀️</div>
+                            </div>
+                        </div>
+                        <!-- Slide 10 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/c13235984eaec2f09bbf11.jpg" alt="Memory 10">
+                                <div class="photo-caption">Hạnh phúc giản đơn 🌺</div>
+                            </div>
+                        </div>
+                        <!-- Slide 11 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/c3c2d821a0172c4975069.jpg" alt="Memory 11">
+                                <div class="photo-caption">Ẹ ẹ nhiều lắm 💕</div>
+                            </div>
+                        </div>
+                        <!-- Slide 12 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/e40a6f8716b19aefc3a03.jpg" alt="Memory 12">
+                                <div class="photo-caption">Mỗi ngày là một món quà 🎁</div>
+                            </div>
+                        </div>
+                        <!-- Slide 13 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/e536e54b9c7d1023496c6.jpg" alt="Memory 13">
+                                <div class="photo-caption">Cùng nhau tỏa sáng ✨</div>
+                            </div>
+                        </div>
+                        <!-- Slide 14 -->
+                        <div class="swiper-slide">
+                            <div class="photo-card">
+                                <img src="./img/fd054b7a324cbe12e75d7.jpg" alt="Memory 14">
+                                <div class="photo-caption">Mãi mãi báo nhau 💖</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wishes Section -->
+        <section class="wishes-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">
+                    <i class="fas fa-envelope-open-heart"></i> Lời Chúc Dành Cho Em
+                </h2>
+                <div class="wishes-grid">
+                    <!-- Wish Card 1 -->
+                    <div class="wish-card" data-aos="flip-left" data-aos-delay="100">
+                        <div class="wish-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="wish-title">... Vô Tận</h3>
+                        <p class="wish-content">
+                            Chúc em gái sinh nhật thật nhiều niềm vui, 
+                            hạnh phúc và luôn tỏa sáng như chính em đang làm mỗi ngày! 💕
+                        </p>
+                    </div>
+
+                    <!-- Wish Card 2 -->
+                    <div class="wish-card" data-aos="flip-left" data-aos-delay="200">
+                        <div class="wish-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="wish-title">Ước Mơ Thành Hiện Thực</h3>
+                        <p class="wish-content">
+                            Chúc tất cả ước mơ của em gái sẽ trở thành hiện thực. 
+                            Mỗi ngày là một bước tiến gần hơn đến những điều tuyệt vời!
+                            Và đặc biệt phải qua được bên Nhật để kiếm tiền về t sài nghe ⭐
+                        </p>
+                    </div>
+
+                    <!-- Wish Card 3 -->
+                    <div class="wish-card" data-aos="flip-left" data-aos-delay="300">
+                        <div class="wish-icon">
+                            <i class="fas fa-smile-beam"></i>
+                        </div>
+                        <h3 class="wish-title">Nụ Cười Rạng Rỡ</h3>
+                        <p class="wish-content">
+                            Chúc em luôn giữ được nụ cười tươi tắn, rạng rỡ như hôm nay. 
+                            Hạnh phúc mãi bên em nhé! 😊
+                        </p>
+                    </div>
+
+                    <!-- Wish Card 4 -->
+                    <div class="wish-card" data-aos="flip-left" data-aos-delay="400">
+                        <div class="wish-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3 class="wish-title">Món Quà Đặc Biệt</h3>
+                        <p class="wish-content">
+                            Sinh nhật này, đại ca muốn tặng em gái tất cả tình yêu và sự quan tâm. 
+                            Em xứng đáng có được những điều tốt đẹp nhất! 🎁
+                        </p>
+                    </div>
+
+                    <!-- Wish Card 5 -->
+                    <div class="wish-card" data-aos="flip-left" data-aos-delay="500">
+                        <div class="wish-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <h3 class="wish-title">Mãi Mãi Bên Nhau</h3>
+                        <p class="wish-content">
+                            Chúc chúng ta sẽ có thêm nhiều năm bên nhau, 
+                            cùng nhau trải qua mọi khoảnh khắc trong cuộc sống! 💑
+                        </p>
+                    </div>
+
+                    <!-- Wish Card 6 -->
+                    <div class="wish-card" data-aos="flip-left" data-aos-delay="600">
+                        <div class="wish-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="wish-title">Công Chúa Của Đại Ca</h3>
+                        <p class="wish-content">
+                            Em là công chúa của ai đó, và đại ca muốn mỗi ngày đều là sinh nhật 
+                            để được làm em vui! 👑
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">
+                    <i class="fas fa-clock"></i> Hành Trình Của Chúng Ta
+                </h2>
+                <div class="timeline">
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Ngày Đầu Tiên</h3>
+                            <p>Ngày đại ca gặp em, cuộc đời đại ca đã thay đổi hoàn toàn...</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Kỷ Niệm Đặc Biệt</h3>
+                            <p>Những khoảnh khắc ngọt ngào mà anh không bao giờ quên...</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h3>Hứa Hẹn Tương Lai</h3>
+                            <p>Anh hứa sẽ luôn bên em, yêu thương và chăm sóc em mãi mãi!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Message Section -->
+        <section class="final-section">
+            <div class="container">
+                <div class="final-content" data-aos="zoom-in">
+                    <h2 class="final-title">
+                        💖 Đại Ca Yêu Em Nhiều Lắm! 💖
+                    </h2>
+                    <p class="final-message">
+                        Chúc em gái tuổi mới thật nhiều sức khỏe, hạnh phúc và thành công!<br>
+                        Mãi yêu em gái! 🎂🎉
+                    </p>
+                    <button class="final-button" id="surpriseBtn">
+                        <i class="fas fa-magic"></i> Bấm vào đây nhé! 
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox for Full Size Images -->
+        <div id="lightbox" class="lightbox">
+            <div class="lightbox-content">
+                <button class="lightbox-close" id="lightboxClose">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="lightbox-nav lightbox-next" id="lightboxNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <img id="lightboxImg" src="" alt="Full size image">
+                <div class="lightbox-caption" id="lightboxCaption"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart"></i> by Your Love</p>
+            <p class="footer-date">© 2025 - Dành riêng cho Nene</p>
+        </footer>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="birthday-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts - Load in correct order -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Swiper -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <!-- Typed.js - Fixed CDN link -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Sweet Alert 2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom Script - Load last -->
+    <script src="script.js"></script>
+</body>
+</html>

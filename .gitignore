@@ -1,0 +1,32 @@
+# VS Code
+.vscode/
+.history/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# Documentation (không cần deploy)
+QUICK-START.md
+FIX-LOG.md
+LIGHTBOX-FEATURE.md
+PROJECT-STRUCTURE.md
+DEPLOY-GITHUB.md
+
+# Backup files
+*.bak
+*.tmp
+*~
+
+# Node modules (nếu có dùng npm)
+node_modules/
+package-lock.json
+
+# Environment variables
+.env
+.env.local
